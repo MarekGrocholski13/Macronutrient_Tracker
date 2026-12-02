@@ -269,11 +269,10 @@ def index(state: State) -> Page:
             f"Protein: {state.macro_totals.total_protein:.1f}g",
             f"Carbs: {state.macro_totals.total_carbs:.1f}g",
             f"Fat: {state.macro_totals.total_fats:.1f}g",
+            f"Fiber: {state.macro_totals.total_fiber:.1f}g",
             TextBox("search_query"),
-            CheckBox(
-                "high_protein_filter",
-                label="High Protein Only (>= 10g)"
-            ),
+            "Show only high protein options:",
+            CheckBox("high_protein_filter"),
             Button("Search", "search"),
             Button("My Foods", "user_food_list")
         ]
@@ -490,6 +489,7 @@ def user_food_list(state: State) -> Page:
                 f"P: {item.food.protein * scale:.1f}g",
                 f"C: {item.food.carbs * scale:.1f}g",
                 f"F: {item.food.fats * scale:.1f}g",
+                f"Fiber: {item.food.fiber * scale:.1f}g",
                 Button(
                     "Delete",
                     "delete_food",
